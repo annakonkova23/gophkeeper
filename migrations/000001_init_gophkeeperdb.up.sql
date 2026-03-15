@@ -1,0 +1,10 @@
+CREATE SCHEMA IF NOT EXISTS storage AUTHORIZATION current_user;
+   
+
+GRANT USAGE, CREATE ON SCHEMA storage TO current_user;
+
+CREATE TABLE IF NOT EXISTS storage.users (
+    login VARCHAR(1000) PRIMARY KEY NOT NULL,
+    password VARCHAR(1000) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+ );
