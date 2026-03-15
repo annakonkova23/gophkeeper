@@ -36,7 +36,7 @@ func (s *AuthServer) Register(ctx context.Context, req *pb.RegisterRequest) (*em
 		return nil, status.Error(codes.Internal, "failed to hash password")
 	}
 
-	err = s.repo.CreateUser(req.GetLogin(), string(hash))
+	err = s.repo.CreateUser(ctx, req.GetLogin(), string(hash))
 	if err != nil {
 		if errors.Is(err, repository.ErrorConflict) {
 			return nil, status.Error(codes.AlreadyExists, "user already exists")
@@ -52,7 +52,7 @@ func (s *AuthServer) Login(ctx context.Context, req *pb.LoginRequest) (*pb.Login
 		return nil, status.Error(codes.InvalidArgument, "email and password are required")
 	}
 
-	user, passwordHash, err := s.repo.GetUserByLogin(req.GetLogin())
+	user, passwordHash, err := s.repo.GetUserByLogin(ctx, req.GetLogin())
 	if err != nil {
 		if errors.Is(err, repository.ErrorUserNotFound) {
 			return nil, status.Error(codes.Unauthenticated, "invalid email or password")

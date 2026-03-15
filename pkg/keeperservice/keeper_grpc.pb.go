@@ -158,3 +158,368 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "keeper.proto",
 }
+
+const (
+	StorageService_SetAuthInfo_FullMethodName        = "/api.StorageService/SetAuthInfo"
+	StorageService_SetTextInfo_FullMethodName        = "/api.StorageService/SetTextInfo"
+	StorageService_SetFileChunkInfo_FullMethodName   = "/api.StorageService/SetFileChunkInfo"
+	StorageService_SetBankCardDetails_FullMethodName = "/api.StorageService/SetBankCardDetails"
+	StorageService_GetAuthInfo_FullMethodName        = "/api.StorageService/GetAuthInfo"
+	StorageService_GetTextInfo_FullMethodName        = "/api.StorageService/GetTextInfo"
+	StorageService_GetFileChunkInfo_FullMethodName   = "/api.StorageService/GetFileChunkInfo"
+	StorageService_GetBankCardDetails_FullMethodName = "/api.StorageService/GetBankCardDetails"
+)
+
+// StorageServiceClient is the client API for StorageService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type StorageServiceClient interface {
+	SetAuthInfo(ctx context.Context, in *AuthInfo, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	SetTextInfo(ctx context.Context, in *TextInfo, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	SetFileChunkInfo(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[FileChunkInfo, emptypb.Empty], error)
+	SetBankCardDetails(ctx context.Context, in *BankCardDetails, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	GetAuthInfo(ctx context.Context, in *RequestLogin, opts ...grpc.CallOption) (*AuthInfoList, error)
+	GetTextInfo(ctx context.Context, in *RequestTitle, opts ...grpc.CallOption) (*TextInfoList, error)
+	GetFileChunkInfo(ctx context.Context, in *RequestFileName, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunkInfo], error)
+	GetBankCardDetails(ctx context.Context, in *RequestCardNumber, opts ...grpc.CallOption) (*BankCardDetailsList, error)
+}
+
+type storageServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewStorageServiceClient(cc grpc.ClientConnInterface) StorageServiceClient {
+	return &storageServiceClient{cc}
+}
+
+func (c *storageServiceClient) SetAuthInfo(ctx context.Context, in *AuthInfo, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, StorageService_SetAuthInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageServiceClient) SetTextInfo(ctx context.Context, in *TextInfo, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, StorageService_SetTextInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageServiceClient) SetFileChunkInfo(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[FileChunkInfo, emptypb.Empty], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &StorageService_ServiceDesc.Streams[0], StorageService_SetFileChunkInfo_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[FileChunkInfo, emptypb.Empty]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type StorageService_SetFileChunkInfoClient = grpc.ClientStreamingClient[FileChunkInfo, emptypb.Empty]
+
+func (c *storageServiceClient) SetBankCardDetails(ctx context.Context, in *BankCardDetails, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, StorageService_SetBankCardDetails_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageServiceClient) GetAuthInfo(ctx context.Context, in *RequestLogin, opts ...grpc.CallOption) (*AuthInfoList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthInfoList)
+	err := c.cc.Invoke(ctx, StorageService_GetAuthInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageServiceClient) GetTextInfo(ctx context.Context, in *RequestTitle, opts ...grpc.CallOption) (*TextInfoList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TextInfoList)
+	err := c.cc.Invoke(ctx, StorageService_GetTextInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *storageServiceClient) GetFileChunkInfo(ctx context.Context, in *RequestFileName, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunkInfo], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &StorageService_ServiceDesc.Streams[1], StorageService_GetFileChunkInfo_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[RequestFileName, FileChunkInfo]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type StorageService_GetFileChunkInfoClient = grpc.ServerStreamingClient[FileChunkInfo]
+
+func (c *storageServiceClient) GetBankCardDetails(ctx context.Context, in *RequestCardNumber, opts ...grpc.CallOption) (*BankCardDetailsList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BankCardDetailsList)
+	err := c.cc.Invoke(ctx, StorageService_GetBankCardDetails_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// StorageServiceServer is the server API for StorageService service.
+// All implementations must embed UnimplementedStorageServiceServer
+// for forward compatibility.
+type StorageServiceServer interface {
+	SetAuthInfo(context.Context, *AuthInfo) (*emptypb.Empty, error)
+	SetTextInfo(context.Context, *TextInfo) (*emptypb.Empty, error)
+	SetFileChunkInfo(grpc.ClientStreamingServer[FileChunkInfo, emptypb.Empty]) error
+	SetBankCardDetails(context.Context, *BankCardDetails) (*emptypb.Empty, error)
+	GetAuthInfo(context.Context, *RequestLogin) (*AuthInfoList, error)
+	GetTextInfo(context.Context, *RequestTitle) (*TextInfoList, error)
+	GetFileChunkInfo(*RequestFileName, grpc.ServerStreamingServer[FileChunkInfo]) error
+	GetBankCardDetails(context.Context, *RequestCardNumber) (*BankCardDetailsList, error)
+	mustEmbedUnimplementedStorageServiceServer()
+}
+
+// UnimplementedStorageServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedStorageServiceServer struct{}
+
+func (UnimplementedStorageServiceServer) SetAuthInfo(context.Context, *AuthInfo) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetAuthInfo not implemented")
+}
+func (UnimplementedStorageServiceServer) SetTextInfo(context.Context, *TextInfo) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetTextInfo not implemented")
+}
+func (UnimplementedStorageServiceServer) SetFileChunkInfo(grpc.ClientStreamingServer[FileChunkInfo, emptypb.Empty]) error {
+	return status.Error(codes.Unimplemented, "method SetFileChunkInfo not implemented")
+}
+func (UnimplementedStorageServiceServer) SetBankCardDetails(context.Context, *BankCardDetails) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetBankCardDetails not implemented")
+}
+func (UnimplementedStorageServiceServer) GetAuthInfo(context.Context, *RequestLogin) (*AuthInfoList, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAuthInfo not implemented")
+}
+func (UnimplementedStorageServiceServer) GetTextInfo(context.Context, *RequestTitle) (*TextInfoList, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTextInfo not implemented")
+}
+func (UnimplementedStorageServiceServer) GetFileChunkInfo(*RequestFileName, grpc.ServerStreamingServer[FileChunkInfo]) error {
+	return status.Error(codes.Unimplemented, "method GetFileChunkInfo not implemented")
+}
+func (UnimplementedStorageServiceServer) GetBankCardDetails(context.Context, *RequestCardNumber) (*BankCardDetailsList, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetBankCardDetails not implemented")
+}
+func (UnimplementedStorageServiceServer) mustEmbedUnimplementedStorageServiceServer() {}
+func (UnimplementedStorageServiceServer) testEmbeddedByValue()                        {}
+
+// UnsafeStorageServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to StorageServiceServer will
+// result in compilation errors.
+type UnsafeStorageServiceServer interface {
+	mustEmbedUnimplementedStorageServiceServer()
+}
+
+func RegisterStorageServiceServer(s grpc.ServiceRegistrar, srv StorageServiceServer) {
+	// If the following call panics, it indicates UnimplementedStorageServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&StorageService_ServiceDesc, srv)
+}
+
+func _StorageService_SetAuthInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AuthInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageServiceServer).SetAuthInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageService_SetAuthInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageServiceServer).SetAuthInfo(ctx, req.(*AuthInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageService_SetTextInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TextInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageServiceServer).SetTextInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageService_SetTextInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageServiceServer).SetTextInfo(ctx, req.(*TextInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageService_SetFileChunkInfo_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(StorageServiceServer).SetFileChunkInfo(&grpc.GenericServerStream[FileChunkInfo, emptypb.Empty]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type StorageService_SetFileChunkInfoServer = grpc.ClientStreamingServer[FileChunkInfo, emptypb.Empty]
+
+func _StorageService_SetBankCardDetails_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BankCardDetails)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageServiceServer).SetBankCardDetails(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageService_SetBankCardDetails_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageServiceServer).SetBankCardDetails(ctx, req.(*BankCardDetails))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageService_GetAuthInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestLogin)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageServiceServer).GetAuthInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageService_GetAuthInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageServiceServer).GetAuthInfo(ctx, req.(*RequestLogin))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageService_GetTextInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestTitle)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageServiceServer).GetTextInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageService_GetTextInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageServiceServer).GetTextInfo(ctx, req.(*RequestTitle))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StorageService_GetFileChunkInfo_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(RequestFileName)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(StorageServiceServer).GetFileChunkInfo(m, &grpc.GenericServerStream[RequestFileName, FileChunkInfo]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type StorageService_GetFileChunkInfoServer = grpc.ServerStreamingServer[FileChunkInfo]
+
+func _StorageService_GetBankCardDetails_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestCardNumber)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StorageServiceServer).GetBankCardDetails(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StorageService_GetBankCardDetails_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StorageServiceServer).GetBankCardDetails(ctx, req.(*RequestCardNumber))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// StorageService_ServiceDesc is the grpc.ServiceDesc for StorageService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var StorageService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "api.StorageService",
+	HandlerType: (*StorageServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SetAuthInfo",
+			Handler:    _StorageService_SetAuthInfo_Handler,
+		},
+		{
+			MethodName: "SetTextInfo",
+			Handler:    _StorageService_SetTextInfo_Handler,
+		},
+		{
+			MethodName: "SetBankCardDetails",
+			Handler:    _StorageService_SetBankCardDetails_Handler,
+		},
+		{
+			MethodName: "GetAuthInfo",
+			Handler:    _StorageService_GetAuthInfo_Handler,
+		},
+		{
+			MethodName: "GetTextInfo",
+			Handler:    _StorageService_GetTextInfo_Handler,
+		},
+		{
+			MethodName: "GetBankCardDetails",
+			Handler:    _StorageService_GetBankCardDetails_Handler,
+		},
+	},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "SetFileChunkInfo",
+			Handler:       _StorageService_SetFileChunkInfo_Handler,
+			ClientStreams: true,
+		},
+		{
+			StreamName:    "GetFileChunkInfo",
+			Handler:       _StorageService_GetFileChunkInfo_Handler,
+			ServerStreams: true,
+		},
+	},
+	Metadata: "keeper.proto",
+}
