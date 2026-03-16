@@ -8,7 +8,6 @@ type User struct {
 
 // AuthData — данные для входа на сайт (логин/пароль)
 type AuthData struct {
-	User     string            `json:"user" db:"user"`
 	Site     string            `json:"site" db:"site"`
 	Login    string            `json:"login" db:"login"`
 	Password string            `json:"password" db:"password"`
@@ -17,7 +16,6 @@ type AuthData struct {
 
 // FileChunk — чанк файла (файлы хранятся по частям)
 type FileChunk struct {
-	User     string            `json:"user" db:"user"`
 	FileName string            `json:"file_name" db:"file_name"`
 	ChunkNum int               `json:"chunk_num" db:"chunk_num"`
 	Data     []byte            `json:"data" db:"data"`
@@ -34,11 +32,10 @@ type TextData struct {
 
 // BankCardData — данные банковской карты
 type BankCardData struct {
-	User            string            `json:"user" db:"user"`
-	Last4           int               `json:"last4" db:"last4"`   // последние 4 цифры
+	Last4           uint32            `json:"last4" db:"last4"`   // последние 4 цифры
 	NumberEncrypted string            `json:"-" db:"number_card"` // зашифрованный номер (не показываем в JSON)
-	ExpMonth        int               `json:"exp_month" db:"exp_month"`
-	ExpYear         int               `json:"exp_year" db:"exp_year"`
+	ExpMonth        uint32            `json:"exp_month" db:"exp_month"`
+	ExpYear         uint32            `json:"exp_year" db:"exp_year"`
 	Owner           string            `json:"owner" db:"owner"`
 	Meta            map[string]string `json:"meta" db:"meta"`
 }

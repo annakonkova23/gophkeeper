@@ -38,23 +38,23 @@ var insertBankCardData string = `
             meta = EXCLUDED.meta`
 
 var selectAuthData string = `
-	 SELECT user_login, site, login, password, meta 
+	 SELECT site, login, password, meta 
      FROM storage.auth_data 
-     WHERE user_login = $1 AND site = $2
+     WHERE user_login = $1 AND (site = $2 OR $2='')
 `
 var selectFileData string = `
-	SELECT user_login, file_name, chunk_num, data, meta 
+	SELECT file_name, chunk_num, data, meta 
     FROM storage.file_data 
     WHERE user_login = $1 AND file_name = $2 AND chunk_num = $3
 `
 var selectTextData string = `
-	SELECT user_login, title, data, meta 
+	SELECT title, data, meta 
     FROM storage.text_data 
-    WHERE user_login = $1 AND title = $2
+    WHERE user_login = $1 AND (title = $2 OR $2='')
 `
 
 var selectBankCardData string = `
-	SELECT user_login, last4, number_card, exp_month, exp_year, owner, meta 
+	SELECT last4, number_card, exp_month, exp_year, owner, meta 
     FROM storage.bank_card_data 
-    WHERE user_login = $1 AND number_card = $2
+    WHERE user_login = $1 AND (last4 = $2 OR $2=0)
 `

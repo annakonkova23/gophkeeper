@@ -178,7 +178,7 @@ type StorageServiceClient interface {
 	SetTextInfo(ctx context.Context, in *TextInfo, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	SetFileChunkInfo(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[FileChunkInfo, emptypb.Empty], error)
 	SetBankCardDetails(ctx context.Context, in *BankCardDetails, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	GetAuthInfo(ctx context.Context, in *RequestLogin, opts ...grpc.CallOption) (*AuthInfoList, error)
+	GetAuthInfo(ctx context.Context, in *RequestSite, opts ...grpc.CallOption) (*AuthInfoList, error)
 	GetTextInfo(ctx context.Context, in *RequestTitle, opts ...grpc.CallOption) (*TextInfoList, error)
 	GetFileChunkInfo(ctx context.Context, in *RequestFileName, opts ...grpc.CallOption) (grpc.ServerStreamingClient[FileChunkInfo], error)
 	GetBankCardDetails(ctx context.Context, in *RequestCardNumber, opts ...grpc.CallOption) (*BankCardDetailsList, error)
@@ -235,7 +235,7 @@ func (c *storageServiceClient) SetBankCardDetails(ctx context.Context, in *BankC
 	return out, nil
 }
 
-func (c *storageServiceClient) GetAuthInfo(ctx context.Context, in *RequestLogin, opts ...grpc.CallOption) (*AuthInfoList, error) {
+func (c *storageServiceClient) GetAuthInfo(ctx context.Context, in *RequestSite, opts ...grpc.CallOption) (*AuthInfoList, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AuthInfoList)
 	err := c.cc.Invoke(ctx, StorageService_GetAuthInfo_FullMethodName, in, out, cOpts...)
@@ -292,7 +292,7 @@ type StorageServiceServer interface {
 	SetTextInfo(context.Context, *TextInfo) (*emptypb.Empty, error)
 	SetFileChunkInfo(grpc.ClientStreamingServer[FileChunkInfo, emptypb.Empty]) error
 	SetBankCardDetails(context.Context, *BankCardDetails) (*emptypb.Empty, error)
-	GetAuthInfo(context.Context, *RequestLogin) (*AuthInfoList, error)
+	GetAuthInfo(context.Context, *RequestSite) (*AuthInfoList, error)
 	GetTextInfo(context.Context, *RequestTitle) (*TextInfoList, error)
 	GetFileChunkInfo(*RequestFileName, grpc.ServerStreamingServer[FileChunkInfo]) error
 	GetBankCardDetails(context.Context, *RequestCardNumber) (*BankCardDetailsList, error)
@@ -318,7 +318,7 @@ func (UnimplementedStorageServiceServer) SetFileChunkInfo(grpc.ClientStreamingSe
 func (UnimplementedStorageServiceServer) SetBankCardDetails(context.Context, *BankCardDetails) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetBankCardDetails not implemented")
 }
-func (UnimplementedStorageServiceServer) GetAuthInfo(context.Context, *RequestLogin) (*AuthInfoList, error) {
+func (UnimplementedStorageServiceServer) GetAuthInfo(context.Context, *RequestSite) (*AuthInfoList, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAuthInfo not implemented")
 }
 func (UnimplementedStorageServiceServer) GetTextInfo(context.Context, *RequestTitle) (*TextInfoList, error) {
@@ -413,7 +413,7 @@ func _StorageService_SetBankCardDetails_Handler(srv interface{}, ctx context.Con
 }
 
 func _StorageService_GetAuthInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RequestLogin)
+	in := new(RequestSite)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -425,7 +425,7 @@ func _StorageService_GetAuthInfo_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: StorageService_GetAuthInfo_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(StorageServiceServer).GetAuthInfo(ctx, req.(*RequestLogin))
+		return srv.(StorageServiceServer).GetAuthInfo(ctx, req.(*RequestSite))
 	}
 	return interceptor(ctx, in, info, handler)
 }
