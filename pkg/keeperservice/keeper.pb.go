@@ -216,9 +216,10 @@ func (x *LoginResponse) GetAccessToken() string {
 
 type AuthInfo struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Login         string                 `protobuf:"bytes,1,opt,name=login,proto3" json:"login,omitempty"`
-	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
-	Meta          map[string]string      `protobuf:"bytes,3,rep,name=meta,proto3" json:"meta,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	Login         string                 `protobuf:"bytes,2,opt,name=login,proto3" json:"login,omitempty"`
+	Password      string                 `protobuf:"bytes,3,opt,name=password,proto3" json:"password,omitempty"`
+	Meta          map[string]string      `protobuf:"bytes,4,rep,name=meta,proto3" json:"meta,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -251,6 +252,13 @@ func (x *AuthInfo) ProtoReflect() protoreflect.Message {
 // Deprecated: Use AuthInfo.ProtoReflect.Descriptor instead.
 func (*AuthInfo) Descriptor() ([]byte, []int) {
 	return file_keeper_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *AuthInfo) GetSite() string {
+	if x != nil {
+		return x.Site
+	}
+	return ""
 }
 
 func (x *AuthInfo) GetLogin() string {
@@ -602,27 +610,27 @@ func (x *BankCardDetailsList) GetList() []*BankCardDetails {
 	return nil
 }
 
-type RequestLogin struct {
+type RequestSite struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Login         string                 `protobuf:"bytes,1,opt,name=login,proto3" json:"login,omitempty"`
+	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *RequestLogin) Reset() {
-	*x = RequestLogin{}
+func (x *RequestSite) Reset() {
+	*x = RequestSite{}
 	mi := &file_keeper_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *RequestLogin) String() string {
+func (x *RequestSite) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*RequestLogin) ProtoMessage() {}
+func (*RequestSite) ProtoMessage() {}
 
-func (x *RequestLogin) ProtoReflect() protoreflect.Message {
+func (x *RequestSite) ProtoReflect() protoreflect.Message {
 	mi := &file_keeper_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -634,14 +642,14 @@ func (x *RequestLogin) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use RequestLogin.ProtoReflect.Descriptor instead.
-func (*RequestLogin) Descriptor() ([]byte, []int) {
+// Deprecated: Use RequestSite.ProtoReflect.Descriptor instead.
+func (*RequestSite) Descriptor() ([]byte, []int) {
 	return file_keeper_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *RequestLogin) GetLogin() string {
+func (x *RequestSite) GetSite() string {
 	if x != nil {
-		return x.Login
+		return x.Site
 	}
 	return ""
 }
@@ -736,7 +744,7 @@ func (x *RequestFileName) GetFileName() string {
 
 type RequestCardNumber struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Last4         string                 `protobuf:"bytes,1,opt,name=last4,proto3" json:"last4,omitempty"`
+	Last4         uint32                 `protobuf:"varint,1,opt,name=last4,proto3" json:"last4,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -771,11 +779,11 @@ func (*RequestCardNumber) Descriptor() ([]byte, []int) {
 	return file_keeper_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *RequestCardNumber) GetLast4() string {
+func (x *RequestCardNumber) GetLast4() uint32 {
 	if x != nil {
 		return x.Last4
 	}
-	return ""
+	return 0
 }
 
 var File_keeper_proto protoreflect.FileDescriptor
@@ -792,11 +800,12 @@ const file_keeper_proto_rawDesc = "" +
 	"\x05login\x18\x01 \x01(\tR\x05login\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\"2\n" +
 	"\rLoginResponse\x12!\n" +
-	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\"\xa2\x01\n" +
-	"\bAuthInfo\x12\x14\n" +
-	"\x05login\x18\x01 \x01(\tR\x05login\x12\x1a\n" +
-	"\bpassword\x18\x02 \x01(\tR\bpassword\x12+\n" +
-	"\x04meta\x18\x03 \x03(\v2\x17.api.AuthInfo.MetaEntryR\x04meta\x1a7\n" +
+	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\"\xb6\x01\n" +
+	"\bAuthInfo\x12\x12\n" +
+	"\x04site\x18\x01 \x01(\tR\x04site\x12\x14\n" +
+	"\x05login\x18\x02 \x01(\tR\x05login\x12\x1a\n" +
+	"\bpassword\x18\x03 \x01(\tR\bpassword\x12+\n" +
+	"\x04meta\x18\x04 \x03(\v2\x17.api.AuthInfo.MetaEntryR\x04meta\x1a7\n" +
 	"\tMetaEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"1\n" +
@@ -828,24 +837,24 @@ const file_keeper_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"?\n" +
 	"\x13BankCardDetailsList\x12(\n" +
-	"\x04list\x18\x01 \x03(\v2\x14.api.BankCardDetailsR\x04list\"$\n" +
-	"\fRequestLogin\x12\x14\n" +
-	"\x05login\x18\x01 \x01(\tR\x05login\"$\n" +
+	"\x04list\x18\x01 \x03(\v2\x14.api.BankCardDetailsR\x04list\"!\n" +
+	"\vRequestSite\x12\x12\n" +
+	"\x04site\x18\x01 \x01(\tR\x04site\"$\n" +
 	"\fRequestTitle\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\"-\n" +
 	"\x0fRequestFileName\x12\x1a\n" +
 	"\bfileName\x18\x01 \x01(\tR\bfileName\")\n" +
 	"\x11RequestCardNumber\x12\x14\n" +
-	"\x05last4\x18\x01 \x01(\tR\x05last42w\n" +
+	"\x05last4\x18\x01 \x01(\rR\x05last42w\n" +
 	"\vAuthService\x128\n" +
 	"\bRegister\x12\x14.api.RegisterRequest\x1a\x16.google.protobuf.Empty\x12.\n" +
-	"\x05Login\x12\x11.api.LoginRequest\x1a\x12.api.LoginResponse2\xf4\x03\n" +
+	"\x05Login\x12\x11.api.LoginRequest\x1a\x12.api.LoginResponse2\xf3\x03\n" +
 	"\x0eStorageService\x124\n" +
 	"\vSetAuthInfo\x12\r.api.AuthInfo\x1a\x16.google.protobuf.Empty\x124\n" +
 	"\vSetTextInfo\x12\r.api.TextInfo\x1a\x16.google.protobuf.Empty\x12@\n" +
 	"\x10SetFileChunkInfo\x12\x12.api.FileChunkInfo\x1a\x16.google.protobuf.Empty(\x01\x12B\n" +
-	"\x12SetBankCardDetails\x12\x14.api.BankCardDetails\x1a\x16.google.protobuf.Empty\x123\n" +
-	"\vGetAuthInfo\x12\x11.api.RequestLogin\x1a\x11.api.AuthInfoList\x123\n" +
+	"\x12SetBankCardDetails\x12\x14.api.BankCardDetails\x1a\x16.google.protobuf.Empty\x122\n" +
+	"\vGetAuthInfo\x12\x10.api.RequestSite\x1a\x11.api.AuthInfoList\x123\n" +
 	"\vGetTextInfo\x12\x11.api.RequestTitle\x1a\x11.api.TextInfoList\x12>\n" +
 	"\x10GetFileChunkInfo\x12\x14.api.RequestFileName\x1a\x12.api.FileChunkInfo0\x01\x12F\n" +
 	"\x12GetBankCardDetails\x12\x16.api.RequestCardNumber\x1a\x18.api.BankCardDetailsListB7Z5github.com/konkovaanna23/gophkeeper/pkg/keeperserviceb\x06proto3"
@@ -875,7 +884,7 @@ var file_keeper_proto_goTypes = []any{
 	(*FileChunkInfo)(nil),       // 8: api.FileChunkInfo
 	(*BankCardDetails)(nil),     // 9: api.BankCardDetails
 	(*BankCardDetailsList)(nil), // 10: api.BankCardDetailsList
-	(*RequestLogin)(nil),        // 11: api.RequestLogin
+	(*RequestSite)(nil),         // 11: api.RequestSite
 	(*RequestTitle)(nil),        // 12: api.RequestTitle
 	(*RequestFileName)(nil),     // 13: api.RequestFileName
 	(*RequestCardNumber)(nil),   // 14: api.RequestCardNumber
@@ -899,7 +908,7 @@ var file_keeper_proto_depIdxs = []int32{
 	6,  // 10: api.StorageService.SetTextInfo:input_type -> api.TextInfo
 	8,  // 11: api.StorageService.SetFileChunkInfo:input_type -> api.FileChunkInfo
 	9,  // 12: api.StorageService.SetBankCardDetails:input_type -> api.BankCardDetails
-	11, // 13: api.StorageService.GetAuthInfo:input_type -> api.RequestLogin
+	11, // 13: api.StorageService.GetAuthInfo:input_type -> api.RequestSite
 	12, // 14: api.StorageService.GetTextInfo:input_type -> api.RequestTitle
 	13, // 15: api.StorageService.GetFileChunkInfo:input_type -> api.RequestFileName
 	14, // 16: api.StorageService.GetBankCardDetails:input_type -> api.RequestCardNumber

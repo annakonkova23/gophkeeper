@@ -66,26 +66,40 @@ func (ds *DBStore) SaveBankCardData(ctx context.Context, user string, bankCard m
 	return nil
 }
 
-func (ds *DBStore) GetAuthData(ctx context.Context, user, site string) (*model.AuthData, error) {
-	var data model.AuthData
-	var metaJSON []byte
-
-	err := ds.database.QueryRowContext(ctx, selectAuthData, user, site).Scan(
-		&data.User, &data.Site, &data.Login, &data.Password, &metaJSON,
-	)
-
+func (ds *DBStore) GetAuthDataList(ctx context.Context, user, site string) ([]*model.AuthData, error) {
+	rows, err := ds.database.QueryContext(ctx, selectAuthData, user, site)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, ErrorNotContent
+		return nil, fmt.Errorf("failed to query auth data: %w", err)
+	}
+	defer rows.Close()
+
+	var result []*model.AuthData
+
+	for rows.Next() {
+		var data model.AuthData
+		var metaJSON []byte
+
+		err := rows.Scan(&data.Site, &data.Login, &data.Password, &metaJSON)
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan auth data row: %w", err)
 		}
-		return nil, fmt.Errorf("failed to get auth data: %w", err)
+
+		if len(metaJSON) > 0 {
+			if err := json.Unmarshal(metaJSON, &data.Meta); err != nil {
+				return nil, fmt.Errorf("failed to unmarshal meta: %w", err)
+			}
+		} else {
+			data.Meta = map[string]string{} // или оставить nil, зависит от модели
+		}
+
+		result = append(result, &data)
 	}
 
-	if err = json.Unmarshal(metaJSON, &data.Meta); err != nil {
-		return nil, fmt.Errorf("failed to unmarshal meta: %w", err)
+	if err = rows.Err(); err != nil {
+		return nil, fmt.Errorf("error during row iteration: %w", err)
 	}
 
-	return &data, nil
+	return result, nil
 }
 
 func (ds *DBStore) GetFileChunk(ctx context.Context, user, fileName string, chunkNum int) (*model.FileChunk, error) {
@@ -93,7 +107,7 @@ func (ds *DBStore) GetFileChunk(ctx context.Context, user, fileName string, chun
 	var metaJSON []byte
 
 	err := ds.database.QueryRowContext(ctx, selectFileData, user, fileName, chunkNum).Scan(
-		&chunk.User, &chunk.FileName, &chunk.ChunkNum, &chunk.Data, &metaJSON,
+		&chunk.FileName, &chunk.ChunkNum, &chunk.Data, &metaJSON,
 	)
 
 	if err != nil {
@@ -110,47 +124,78 @@ func (ds *DBStore) GetFileChunk(ctx context.Context, user, fileName string, chun
 	return &chunk, nil
 }
 
-func (ds *DBStore) GetTextData(ctx context.Context, user, title string) (*model.TextData, error) {
-	var data model.TextData
-	var metaJSON []byte
-
-	err := ds.database.QueryRowContext(ctx, selectTextData, user, title).Scan(
-		&data.User, &data.Title, &data.Data, &metaJSON,
-	)
-
+func (ds *DBStore) GetTextData(ctx context.Context, user, title string) ([]*model.TextData, error) {
+	rows, err := ds.database.QueryContext(ctx, selectAuthData, user, title)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, ErrorNotContent
+		return nil, fmt.Errorf("failed to query auth data: %w", err)
+	}
+	defer rows.Close()
+
+	var result []*model.TextData
+
+	for rows.Next() {
+		var data model.TextData
+		var metaJSON []byte
+
+		err := rows.Scan(&data.Title, &data.Data, &metaJSON)
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan auth data row: %w", err)
 		}
-		return nil, fmt.Errorf("failed to get text data: %w", err)
+
+		if len(metaJSON) > 0 {
+			if err := json.Unmarshal(metaJSON, &data.Meta); err != nil {
+				return nil, fmt.Errorf("failed to unmarshal meta: %w", err)
+			}
+		} else {
+			data.Meta = map[string]string{} // или оставить nil, зависит от модели
+		}
+
+		result = append(result, &data)
 	}
 
-	if err = json.Unmarshal(metaJSON, &data.Meta); err != nil {
-		return nil, fmt.Errorf("failed to unmarshal meta: %w", err)
+	if err = rows.Err(); err != nil {
+		return nil, fmt.Errorf("error during row iteration: %w", err)
 	}
 
-	return &data, nil
+	return result, nil
 }
 
-func (ds *DBStore) GetBankCardData(ctx context.Context, user, encryptedNumber string) (*model.BankCardData, error) {
-	var card model.BankCardData
-	var metaJSON []byte
-
-	err := ds.database.QueryRowContext(ctx, selectBankCardData, user, encryptedNumber).Scan(
-		&card.User, &card.Last4, &card.NumberEncrypted,
-		&card.ExpMonth, &card.ExpYear, &card.Owner, &metaJSON,
-	)
-
+func (ds *DBStore) GetBankCardData(ctx context.Context, user string, last4 uint32) ([]*model.BankCardData, error) {
+	rows, err := ds.database.QueryContext(ctx, selectAuthData, user, last4)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, ErrorNotContent
+		return nil, fmt.Errorf("failed to query auth data: %w", err)
+	}
+	defer rows.Close()
+
+	var result []*model.BankCardData
+
+	for rows.Next() {
+		var data model.BankCardData
+		var metaJSON []byte
+
+		err := rows.Scan(
+			&data.Last4, &data.NumberEncrypted,
+			&data.ExpMonth, &data.ExpYear, &data.Owner, &metaJSON,
+		)
+
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan auth data row: %w", err)
 		}
-		return nil, fmt.Errorf("failed to get bank card data: %w", err)
+
+		if len(metaJSON) > 0 {
+			if err := json.Unmarshal(metaJSON, &data.Meta); err != nil {
+				return nil, fmt.Errorf("failed to unmarshal meta: %w", err)
+			}
+		} else {
+			data.Meta = map[string]string{}
+		}
+
+		result = append(result, &data)
 	}
 
-	if err = json.Unmarshal(metaJSON, &card.Meta); err != nil {
-		return nil, fmt.Errorf("failed to unmarshal meta: %w", err)
+	if err = rows.Err(); err != nil {
+		return nil, fmt.Errorf("error during row iteration: %w", err)
 	}
 
-	return &card, nil
+	return result, nil
 }
